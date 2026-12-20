@@ -1,7 +1,7 @@
 {
   "id": "day-echo",
   "name": "Day Echo",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "minAppVersion": "1.13.0",
   "description": "Turn scattered daily notes into one scrollable timeline — browse your journal by day, month, or year, jump to any entry in a click, and track mood or energy without losing the thread.",
   "author": "tcyeee",

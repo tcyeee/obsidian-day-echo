@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.10
+
+- Updated the plugin description and package keywords. 更新了插件介绍和软件包关键词。
+- Added illustrated guides in English and Simplified Chinese covering setup, browsing the timeline and opening a daily note for editing. 新增英文和简体中文图文指南，介绍如何配置插件、浏览时间轴和打开日记进行编辑。
+
 ## 0.1.9
 
 - Added device-based geolocation: tries the device's own location service and reverse-geocodes it (falling back to IP-based lookup only when unavailable), with a manual city override setting and an echo-location card auto-inserted into new notes showing the recorded city/weather with buttons to re-detect or hand-edit the city; place names are now localized to match the plugin's language. 新增设备定位：优先调用设备自身的位置服务并反向地理编码（仅在不可用时才回退到基于 IP 的定位），并新增手动覆盖城市的设置项，以及自动插入新笔记中的回声位置卡片，显示记录的城市/天气，可点击重新定位或手动编辑城市；地名现已根据插件语言本地化显示。
