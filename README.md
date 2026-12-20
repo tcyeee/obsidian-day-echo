@@ -1,59 +1,51 @@
 # Day Echo
 
-> Gather all your daily notes into one vertical timeline view.
+When did the basil sprout? Day Echo puts your [Obsidian](https://obsidian.md) daily notes on one continuous timeline. Scroll back to that day and click its date to keep writing in the original note.
 
-Day Echo is an [Obsidian](https://obsidian.md) plugin that turns your scattered daily notes into a single, scrollable timeline — so you can scan months and years of journaling at a glance, reopen any day in a click, and keep writing without losing the thread.
+![Month view illustration. Three Markdown files in Daily become dated cards across May and June. Click 2026.06.02 to edit the note about the first sprout.](./public/timeline-en.png)
 
-![Day Echo vertical timeline view of daily notes](./public/1.png)
+[简体中文](./README.zh-CN.md) · [Get Day Echo](https://obsidian.md/plugins?id=day-echo) · **Desktop only, Obsidian 1.13.0 or later**
 
+## Install
 
-## Features
+1. In **Settings → Core plugins**, enable **Daily notes**. Check its **New file location**. Day Echo reads that folder and its subfolders on startup. A blank location means the whole vault.
+2. In **Settings → Community plugins**, turn on community plugins if prompted. Select **Browse**, search for **Day Echo**, then **Install** and **Enable**.
 
-### Vertical timeline
+For a manual install, download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/tcyeee/obsidian-day-echo/releases/latest). Put all three in `<vault>/.obsidian/plugins/day-echo/`, restart Obsidian and enable **Day Echo** under **Community plugins**.
 
-Collects every daily note in your diary folder into one continuous, two-column timeline:
+> **Browsing leaves your files unchanged.** Day Echo records location and weather by default when it creates a note. To skip automatic lookups, turn off **Settings → Day Echo → Advanced (Beta) → Record location and weather on creation**.
 
-- A left-hand axis marks each section (month or year), with a running entry count.
-- Cards flow newest-first (or oldest-first) and are balanced across two columns.
-- A sticky label pins the current section to the top as you scroll, and a **back-to-top** button slides in once you've scrolled past one full screen.
-- The top of the timeline shows a small "My Journey" header with your total entry count.
+## Find a day and keep writing
 
-Open it from the **calendar** ribbon icon on the left, or via the command palette: **Open Day Echo timeline**.
+1. **Start with three notes.** Use existing entries or create these files in your daily notes folder (`Daily/` in the illustration).
 
-### Rich cards
+   | File | Note body |
+   | --- | --- |
+   | `2026-05-30.md` | Sowed basil seeds. |
+   | `2026-06-02.md` | The basil sprouted! |
+   | `2026-06-05.md` | First pair of leaves. |
 
-Each day is rendered as a preview card:
+2. **Open the timeline.** Click the calendar-clock icon in the left ribbon (**Open Day Echo timeline**), or run **Day Echo: Open timeline** from the command palette (`Ctrl/Cmd + P`). In the default month view, scroll to June 2026. You’ll see both June entries followed by May.
+3. **Click the date `2026.06.02`** to open `2026-06-02.md` in the editor. Add “Moved the pot to the kitchen window.” Obsidian saves the line in that same file. Reopen the timeline to see it on the card.
 
-- A text snippet of the note (frontmatter, code, and images stripped out).
-- Lazy-loaded image thumbnails in a stacked, polaroid style — full-size images decode off the critical path so scrolling stays smooth.
-- The note's tags (excluding the `#daily` marker).
+Just reading? Click the **card body** to preview the full entry. Press **Esc** to return to the timeline, or click the date in the preview to edit.
 
-Click a card to open the full day's note in a **modal popup**; click the date label to open the note in the editor.
+## Browse a longer journal
 
-### Month / Year zoom
+- **Month or year.** Switch with **M / Y** at the bottom right, or hold Ctrl, Cmd or Alt while scrolling. Year view shows up to six entries per year, favoring photos. Click **Show more** for the rest.
+- **Scan the cards.** Preview text, lists, thumbnails and tags (except `#daily`) in one or two columns. Edits refresh automatically. The month or year stays visible as you scroll. After one screen, an arrow takes you back to the top.
+- **From the editor.** Use the dates at the **bottom center** of a daily note to jump to the previous or next available entry, skipping gaps. In **Settings → Day Echo**, you can hide this navigation, switch to oldest first or customize the timeline heading.
+- **Today.** Click the pencil at the bottom right to open or create today's note. In newest-first month view, look for today's card or **Start today's diary** at the top.
 
-A floating segmented control in the bottom-right corner switches between **month** and **year** aggregation:
+## Missing a note or command?
 
-- Click a segment, or hold **Ctrl / Cmd / Alt** and scroll the wheel to zoom in or out.
-- Zooming plays a smooth crossfade and keeps the section under your cursor anchored in place.
-- In year view, only representative entries are shown per year, with a **"show more"** card to expand the rest.
+- **No command?** Enable **Daily notes** first, then restart Obsidian. Restart after changing the daily notes folder, too.
+- **No card?** Use `YYYY-MM-DD.md` and include body text or a displayable image. Empty notes and notes with only properties are hidden. For other filenames, Day Echo can use a readable `created` property such as `created: 2026-06-02T09:00:00`. Bottom navigation requires date filenames.
+- **Using a custom date format or nested folders?** Clicking a card's date always opens its source. The pencil and ratings target `YYYY-MM-DD.md` directly in the configured folder. They can create a second file for the same day.
 
-Plain wheel scrolling is replaced by an eased, speed-capped glide for a calmer reading feel. (Both effects respect your system's *reduce motion* setting.)
+## What can write to your notes?
 
-### Today shortcut
-
-When viewing newest-first, the top of the timeline always reflects today:
-
-- If today's note already exists, it appears as a highlighted card under a "today" marker.
-- If it doesn't, a **"start today's diary"** card creates and opens the note for you.
-
-### Daily-note navigation bar
-
-When you open any date-named daily note (`YYYY-MM-DD`), Day Echo injects a **previous / next** bar at the bottom of the note, so you can step through adjacent days without leaving the editor. This can be toggled off in settings.
-
-### Energy & mood block
-
-Drop an `echo-interaction` code block into any note to rate a day's **energy** and **mood** on a 1–5 scale. Saving writes the scores into that day's daily-note frontmatter (`energy` / `mood`):
+**Energy and mood.** Right-click in the editor and choose **Insert echo interaction** to rate today and yesterday. For yesterday alone, paste this block into any note.
 
 ````markdown
 ```echo-interaction
@@ -61,45 +53,21 @@ date: yesterday
 ```
 ````
 
-`date` accepts `yesterday` (default), `today`, or an explicit `YYYY-MM-DD`.
+Selecting a score writes `energy` or `mood` (1–5 by default) to the target note's YAML properties, creating the file if needed. Use `today`, a date like `"2026-06-02"`, or omit `date` for both today and yesterday. You can customize the fields in settings.
 
-The timeline refreshes automatically whenever notes in the diary folder are created, modified, renamed, or deleted.
+**Location and weather.** With recording enabled, creating a file (even through a rating) can trigger a device location prompt. Day Echo sends coordinates to BigDataCloud for a place name or falls back to IP lookup via ip-api.com over HTTP. Open-Meteo receives coordinates for weather forecasts.
 
-## Settings
+Day Echo can save the city, coordinates and weather in properties, append an `echo-location` block and update yesterday's weather if that note has coordinates.
 
-| Setting | Description |
-| --- | --- |
-| **Daily notes folder** | Folder scanned for daily notes, relative to the vault root. Default: `daily`. |
-| **Oldest first** | Default sort direction. Off (default) shows the newest entries at the top. |
-| **Show diary navigation** | Show the previous / next bar on top of open daily notes. |
-
-Day Echo treats notes named `YYYY-MM-DD.md` inside the daily folder as diary entries.
-
-## Installation
-
-### From within Obsidian (once published)
-
-1. Open **Settings → Community plugins** and disable Restricted Mode.
-2. Click **Browse**, search for **Day Echo**, and install it.
-3. Enable the plugin.
-
-### Manual
-
-1. Download `main.js`, `manifest.json`, and `styles.css` from the latest release.
-2. Copy them into `<your-vault>/.obsidian/plugins/day-echo/`.
-3. Reload Obsidian and enable **Day Echo** in **Settings → Community plugins**.
-
-Requires Obsidian `1.5.7` or newer. Works on both desktop and mobile.
+Turning off **Show location & weather card in notes** removes the automatic block from today's note if present. It leaves recording on. Use the recording switch above to disable automatic lookups.
 
 ## Development
 
 ```bash
 pnpm install
-pnpm dev      # watch + rebuild
-pnpm build    # type-check + production build
-pnpm test     # run the unit tests (vitest)
+pnpm dev      # watch and rebuild
+pnpm build    # type-check and build for production
+pnpm test     # run unit tests with Vitest
 ```
 
-## License
-
-[MIT](LICENSE)
+[MIT License](./LICENSE) · Copyright © 2026 tcyeee
